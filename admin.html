@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jyzu Analytics - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="admin-header-content">
+            <div class="admin-logo">
+                <div class="logo-icon">🎯</div>
+                <h1>Jyzu Analytics Admin</h1>
+            </div>
+            <div class="admin-nav">
+                <a href="/" class="nav-link">← Back to Website</a>
+                <button id="refresh-btn" class="refresh-btn">🔄 Refresh Data</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Dashboard -->
+    <main class="admin-dashboard">
+        <!-- Stats Overview -->
+        <section class="stats-overview">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="total-clicks-admin">0</div>
+                        <div class="stat-label">Total Signups</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="unique-visitors-admin">0</div>
+                        <div class="stat-label">Unique Visitors</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="revenue-estimate">€0</div>
+                        <div class="stat-label">Revenue Estimate</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-content">
+                        <div class="stat-number" id="conversion-rate">0%</div>
+                        <div class="stat-label">Conversion Rate</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Plan Distribution</h3>
+                    <canvas id="plan-chart"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3>Daily Signups</h3>
+                    <canvas id="daily-chart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Signups Table -->
+        <section class="recent-signups">
+            <div class="section-header">
+                <h2>Recent Signups</h2>
+                <div class="table-controls">
+                    <select id="limit-select">
+                        <option value="10">Last 10</option>
+                        <option value="25">Last 25</option>
+                        <option value="50">Last 50</option>
+                        <option value="100">Last 100</option>
+                    </select>
+                    <button id="export-btn" class="export-btn">📥 Export CSV</button>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table class="signups-table">
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Plan</th>
+                            <th>Instagram</th>
+                            <th>IP Address</th>
+                            <th>Date/Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="signups-tbody">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section class="analytics-section">
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <h3>Top Plans</h3>
+                    <div id="top-plans" class="analytics-list">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="analytics-card">
+                    <h3>Signup Trends</h3>
+                    <div id="signup-trends" class="analytics-list">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="analytics-card">
+                    <h3>System Status</h3>
+                    <div id="system-status" class="analytics-list">
+                        <div class="status-item">
+                            <span class="status-label">Database:</span>
+                            <span class="status-value online">Online</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Last Update:</span>
+                            <span class="status-value" id="last-update">-</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Server Status:</span>
+                            <span class="status-value online">Running</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Loading data...</p>
+    </div>
+
+    <!-- Modal for Email Details -->
+    <div id="email-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Email Details</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body" id="email-details">
+                <!-- Email details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>
